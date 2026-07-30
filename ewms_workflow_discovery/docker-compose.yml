@@ -1,0 +1,14 @@
+services:
+  ewms:
+    build: .
+    container_name: ewms-workflow-discovery
+    ports:
+      - "8000:8000"
+    volumes:
+      - ewms_data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:////app/data/ewms.db
+    restart: unless-stopped
+
+volumes:
+  ewms_data:
